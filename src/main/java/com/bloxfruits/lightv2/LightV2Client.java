@@ -22,11 +22,11 @@ public class LightV2Client implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        keyZ = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.lightv2.z", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_Z, "category.lightv2"));
-        keyX = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.lightv2.x", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_X, "category.lightv2"));
-        keyC = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.lightv2.c", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_C, "category.lightv2"));
-        keyV = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.lightv2.v", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_V, "category.lightv2"));
-        keyF = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.lightv2.f", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F, "category.lightv2"));
+        keyZ = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.lightv2.z", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_Z, KeyBinding.Category.MISC));
+        keyX = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.lightv2.x", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_X, KeyBinding.Category.MISC));
+        keyC = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.lightv2.c", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_C, KeyBinding.Category.MISC));
+        keyV = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.lightv2.v", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_V, KeyBinding.Category.MISC));
+        keyF = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.lightv2.f", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F, KeyBinding.Category.MISC));
 
         ClientPlayNetworking.registerGlobalReceiver(SyncLightDataPayload.ID, (payload, context) -> {
             context.client().execute(() -> {
