@@ -137,7 +137,7 @@ public class LightSkillManager {
         for (LivingEntity target : world.getEntitiesByClass(LivingEntity.class, explosionBox, e -> e != player)) {
             target.damage(world, player.getDamageSources().magic(), 17.0F);
             target.addVelocity(look.x * 1.3, 0.55, look.z * 1.3);
-            target.velocityModified = true;
+            target.velocityDirty = true;
         }
     }
 
@@ -162,7 +162,7 @@ public class LightSkillManager {
             world.spawnParticles(ParticleTypes.WAX_ON, p.x, p.y, p.z, 4, 0.55, 0.55, 0.55, 0.02);
         }
 
-        world.spawnParticles(ParticleTypes.FLASH, start.x + look.x, start.y + look.y, start.z + look.z, 1, 0, 0, 0, 0);
+        world.spawnParticles(ParticleTypes.END_ROD, start.x + look.x, start.y + look.y, start.z + look.z, 1, 0, 0, 0, 0);
 
         if (isFinalTick) {
             world.spawnParticles(ParticleTypes.EXPLOSION_EMITTER, endPos.x, endPos.y, endPos.z, 1, 0, 0, 0, 0);
@@ -188,7 +188,7 @@ public class LightSkillManager {
                         Vec3d pull = closestPoint.subtract(targetCenter).multiply(0.35);
                         target.setVelocity(pull.x, 0.05, pull.z);
                     }
-                    target.velocityModified = true;
+                    target.velocityDirty = true;
                 }
             }
         }
@@ -216,14 +216,14 @@ public class LightSkillManager {
                 double oy = world.random.nextDouble() * 3.5;
                 double oz = (world.random.nextDouble() - 0.5) * 4.5;
                 world.spawnParticles(ParticleTypes.END_ROD, slamPos.x + ox, slamPos.y + oy, slamPos.z + oz, 12, 0.2, 0.2, 0.2, 0.12);
-                world.spawnParticles(ParticleTypes.FLASH, slamPos.x + ox, slamPos.y + oy, slamPos.z + oz, 1, 0, 0, 0, 0);
+                world.spawnParticles(ParticleTypes.END_ROD, slamPos.x + ox, slamPos.y + oy, slamPos.z + oz, 1, 0, 0, 0, 0);
             }
 
             victim.addVelocity(0, -2.0, 0);
-            victim.velocityModified = true;
+            victim.velocityDirty = true;
             victim.damage(world, player.getDamageSources().magic(), 23.0F);
 
-            player.teleport(slamPos.x, slamPos.y + 1.5, slamPos.z);
+            player.requestTeleport(slamPos.x, slamPos.y + 1.5, slamPos.z);
             world.spawnParticles(ParticleTypes.EXPLOSION_EMITTER, slamPos.x, slamPos.y, slamPos.z, 1, 0, 0, 0, 0);
             world.playSound(null, BlockPos.ofFloored(slamPos), SoundEvents.ENTITY_LIGHTNING_BOLT_IMPACT, SoundCategory.PLAYERS, 1.2F, 1.4F);
         } else {
