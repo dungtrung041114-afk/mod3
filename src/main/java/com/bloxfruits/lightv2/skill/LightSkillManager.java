@@ -228,7 +228,7 @@ public class LightSkillManager {
             world.playSound(null, BlockPos.ofFloored(slamPos), SoundEvents.ENTITY_LIGHTNING_BOLT_IMPACT, SoundCategory.PLAYERS, 1.2F, 1.4F);
         } else {
             player.setVelocity(look.x * 2.4, 0.35, look.z * 2.4);
-            player.velocityModified = true;
+            player.velocityDirty = true;
             world.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundCategory.PLAYERS, 1.0F, 1.6F);
         }
     }
@@ -272,7 +272,7 @@ public class LightSkillManager {
     public static void tickF(ServerPlayerEntity player, ServerWorld world) {
         Vec3d look = player.getRotationVec(1.0F);
         player.setVelocity(look.multiply(2.4));
-        player.velocityModified = true;
+        player.velocityDirty = true;
         player.fallDistance = 0.0F;
         world.spawnParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1.0, player.getZ(), 10, 0.25, 0.25, 0.25, 0.02);
         world.spawnParticles(ParticleTypes.WAX_ON, player.getX(), player.getY() + 1.0, player.getZ(), 6, 0.35, 0.35, 0.35, 0.02);
