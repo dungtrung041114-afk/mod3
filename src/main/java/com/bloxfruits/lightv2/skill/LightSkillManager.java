@@ -21,7 +21,7 @@ public class LightSkillManager {
         LightPlayerData.State state = LightPlayerData.get(player);
         if (!state.hasLightFruit) return;
 
-        ServerWorld world = player.getServerWorld();
+        ServerWorld world = player.getEntityWorld();
 
         switch (key) {
             case "M1" -> {
@@ -72,7 +72,7 @@ public class LightSkillManager {
         LightPlayerData.State state = LightPlayerData.get(player);
         if (!state.hasLightFruit) return;
 
-        ServerWorld world = player.getServerWorld();
+        ServerWorld world = player.getEntityWorld();
         boolean dirty = false;
 
         if (state.cdM1 > 0) { state.cdM1--; dirty = true; }
@@ -172,7 +172,7 @@ public class LightSkillManager {
 
         Box beamBox = new Box(start, endPos).expand(2.0);
         for (LivingEntity target : world.getEntitiesByClass(LivingEntity.class, beamBox, e -> e != player)) {
-            Vec3d targetCenter = target.getPos().add(0, 1.0, 0);
+            Vec3d targetCenter = target.getEntityPos().add(0, 1.0, 0);
             Vec3d toTarget = targetCenter.subtract(start);
             double proj = toTarget.dotProduct(look);
             if (proj >= 0 && proj <= actualDist) {
@@ -199,7 +199,7 @@ public class LightSkillManager {
         double dashDist = 15.0;
 
         for (double d = 0; d <= dashDist; d += 0.5) {
-            Vec3d p = player.getPos().add(0, 1.0, 0).add(look.multiply(d));
+            Vec3d p = player.getEntityPos().add(0, 1.0, 0).add(look.multiply(d));
             world.spawnParticles(ParticleTypes.END_ROD, p.x, p.y, p.z, 6, 0.3, 0.3, 0.3, 0.05);
             world.spawnParticles(ParticleTypes.WAX_ON, p.x, p.y, p.z, 3, 0.4, 0.4, 0.4, 0.05);
         }
@@ -209,7 +209,7 @@ public class LightSkillManager {
 
         if (!targets.isEmpty()) {
             LivingEntity victim = targets.get(0);
-            Vec3d slamPos = victim.getPos();
+            Vec3d slamPos = victim.getEntityPos();
 
             for (int i = 0; i < 10; i++) {
                 double ox = (world.random.nextDouble() - 0.5) * 4.5;
